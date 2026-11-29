@@ -1,6 +1,6 @@
 { pkgs, config, sakanotifybot, ... }:
 let
-    domain = "bot.sakanai.space";
+    domain = "sakanai.dev";
     webhookPath = "/tg/notifybot/webhook";
     listenAddr = "127.0.0.1:8080";
     bot = sakanotifybot.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
