@@ -37,16 +37,21 @@ vim.lsp.enable {
     "ruff", -- Python linting and formatting
     "nixd",
     "vls",
+    "vtsls", -- JavaScript, TypeScript, and React (JSX/TSX)
 }
 
--- Use the same formatter selection for manual formatting and format-on-save.
-local function format(bufnr, async)
+local function should_format(client, on_save)
+    -- Leave automatic JS/TS formatting to project tooling (e.g. Prettier).
+    return client.name ~= "ty" and not (on_save and client.name == "vtsls")
+end
+
+local function format(bufnr, async, on_save)
     vim.lsp.buf.format {
         bufnr = bufnr,
         async = async,
         timeout_ms = 3000,
         filter = function(client)
-            return client.name ~= "ty"
+            return should_format(client, on_save)
         end,
     }
 end
@@ -58,8 +63,8 @@ vim.api.nvim_create_autocmd("BufWritePre", {
             return
         end
         for _, client in ipairs(vim.lsp.get_clients { bufnr = event.buf }) do
-            if client.name ~= "ty" and client:supports_method("textDocument/formatting", event.buf) then
-                format(event.buf, false)
+            if should_format(client, true) and client:supports_method("textDocument/formatting", event.buf) then
+                format(event.buf, false, true)
                 return
             end
         end
