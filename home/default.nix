@@ -4,8 +4,5 @@
     ./shell.nix
   ];
 
-  xdg.configFile = {
-    "nvim".source = ./config/nvim;
-  };
 
 }

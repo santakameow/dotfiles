@@ -21,6 +21,7 @@
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
     # pkgs.hello
+    pkgs.pi-coding-agent
 
     # # It is sometimes useful to fine-tune packages, for example, by applying
     # # overrides. You can do that directly here, just don't forget the
@@ -35,6 +36,21 @@
     #   echo "Hello, ${config.home.username}!"
     # '')
   ];
+
+  xdg.configFile = {
+    # Leave the directory writable for vim.pack's local lockfile.
+    "nvim" = {
+      source = ./config/nvim;
+      recursive = true;
+    };
+    "hypr" = {
+      source = ./config/hypr;
+      # Reload after Home Manager finishes replacing the directory symlink.
+      onChange = ''
+          /usr/bin/hyprctl reload || true
+      '';
+    };
+  };
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
@@ -68,9 +84,10 @@
   #  /etc/profiles/per-user/sakanai/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
-    GOBIN = "$HOME/.local/bin";
+    GOBIN       = "$HOME/.local/bin";
     BUN_INSTALL = "$HOME/.bun";
-    JAVA_HOME =  "$HOME/opt/java";
+    JAVA_HOME   = "$HOME/opt/java";
+    EDITOR      = "vim";
   };
 
   home.sessionPath = [
