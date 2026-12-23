@@ -34,5 +34,10 @@
       enableBashIntegration = true;
       icons = "always";
     };
+
+    devenv = {
+      enable = true;
+      enableBashIntegration = true;
+    };
   };
 }

@@ -85,14 +85,12 @@
   #
   home.sessionVariables = {
     GOBIN       = "$HOME/.local/bin";
-    BUN_INSTALL = "$HOME/.bun";
     JAVA_HOME   = "$HOME/opt/java";
     EDITOR      = "vim";
   };
 
   home.sessionPath = [
     "$HOME/.local/bin"
-    "$HOME/.bun/bin"
     "$HOME/opt/java/bin"
   ];
 
