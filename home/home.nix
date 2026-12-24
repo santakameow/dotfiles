@@ -98,13 +98,9 @@
   #  /etc/profiles/per-user/sakanai/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
-    GOBIN = "$HOME/.local/bin";
-    JAVA_HOME = "$HOME/opt/java";
   };
 
   home.sessionPath = [
-    "$HOME/.local/bin"
-    "$HOME/opt/java/bin"
   ];
 
   programs.git = {
