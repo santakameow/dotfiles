@@ -10,7 +10,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = "1.0",
 })
 
 
@@ -34,10 +34,10 @@ local shell       = "noctalia"
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 --
-hl.on("hyprland.start", function () 
+hl.on("hyprland.start", function ()
   hl.exec_cmd(shell)
   hl.exec_cmd("easyeffects")
-    hl.exec_cmd("pipewire")
+  hl.exec_cmd("pipewire")
   hl.exec_cmd("flameshot")
   hl.exec_cmd("nm-applet")
 end)

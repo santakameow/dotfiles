@@ -51,13 +51,6 @@
       source = ./config/nvim;
       recursive = true;
     };
-    "hypr" = {
-      source = ./config/hypr;
-      # Reload after Home Manager finishes replacing the directory symlink.
-      onChange = ''
-        /usr/bin/hyprctl reload || true
-      '';
-    };
   };
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -94,7 +87,6 @@
   home.sessionVariables = {
     GOBIN = "$HOME/.local/bin";
     JAVA_HOME = "$HOME/opt/java";
-    EDITOR = "vim";
   };
 
   home.sessionPath = [
@@ -109,7 +101,4 @@
       email = "sakanai@cum.army";
     };
   };
-
-  # Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
 }

@@ -1,8 +1,11 @@
-{ pkgs, config, ... }:
+{ pkgs, config, inputs, ... }:
 {
   imports = [
     ./disk-config.nix
     ./modules
+    inputs.noctalia.nixosModules.default
+    inputs.umbriel.nixosModules.default
+    inputs.luciole.nixosModules.default
   ];
   networking.hostName = "akane";
   networking.networkmanager.enable = true;
@@ -46,17 +49,29 @@
     wget
     curl
   ];
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    # Keep fewer simultaneous downloads competing on the laptop's slow link.
+    max-substitution-jobs = 4;
+  };
   system.stateVersion = "26.11";
 
   programs = {
-    hyprland.enable = true;
-    noctalia.enable = true;
+    umbriel.enable = true;
+    noctalia = {
+      enable = true;
+      systemd = {
+        enable = true;
+        target = "umbriel-session.target";
+      };
+    };
+    luciole.enable = true;
     kdeconnect.enable = true;
   };
+
+  # Umbriel's portal config already prefers Luciole with GTK as fallback.
+  xdg.portal.extraPortals = [ config.programs.luciole.package ];
+
   services = {
     tuned.enable = true;
     upower.enable = true;
@@ -72,18 +87,23 @@
       };
     };
 
-    libinput.enable = true;
+    # libinput.enable = true;
     xserver = {
       enable = true;
-      displayManager.lightdm.enable = true;
-      desktopManager.xfce.enable = true;
+    #   displayManager.lightdm.enable = true;
+    #   desktopManager.xfce.enable = true;
     };
+
     pipewire = {
       enable = true;
       alsa.enable = true;
       pulse.enable = true;
     };
 
+    displayManager.sddm = {
+      enable = true;
+      # wayland.enable = true;
+    };
   };
 
   age.secrets.password.file = ./secrets/password.age;

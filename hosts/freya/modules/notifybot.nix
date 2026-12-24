@@ -1,9 +1,9 @@
-{ pkgs, config, sakanotifybot, ... }:
+{ pkgs, config, inputs, ... }:
 let
     domain = "bot.sakanai.dev";
     webhookPath = "/tg/notifybot/webhook";
     listenAddr = "127.0.0.1:8080";
-    bot = sakanotifybot.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    bot = inputs.sakanotifybot.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
         # Upstream hardcodes the path for both URL validation and request routing.
         postPatch = (old.postPatch or "") + ''
             substituteInPlace webhook.go main.go \
@@ -12,7 +12,7 @@ let
     });
 in
 {
-    age.secrets.notifybot.file = ../secrets/notifybot.age;
+    age.secrets.notifybot.file = ./secrets/notifybot.age;
 
     networking.firewall.allowedTCPPorts = [ 80 443 ];
 
