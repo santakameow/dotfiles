@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -50,7 +55,7 @@
       source = ./config/hypr;
       # Reload after Home Manager finishes replacing the directory symlink.
       onChange = ''
-          /usr/bin/hyprctl reload || true
+        /usr/bin/hyprctl reload || true
       '';
     };
   };
@@ -87,9 +92,9 @@
   #  /etc/profiles/per-user/sakanai/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
-    GOBIN       = "$HOME/.local/bin";
-    JAVA_HOME   = "$HOME/opt/java";
-    EDITOR      = "vim";
+    GOBIN = "$HOME/.local/bin";
+    JAVA_HOME = "$HOME/opt/java";
+    EDITOR = "vim";
   };
 
   home.sessionPath = [
@@ -97,6 +102,13 @@
     "$HOME/opt/java/bin"
   ];
 
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "santakameow";
+      email = "sakanai@cum.army";
+    };
+  };
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
