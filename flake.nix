@@ -2,6 +2,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
+    ph.url = "github:sleroq/proxy-helper";
+    ph.inputs.nixpkgs.follows = "nixpkgs";
+
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
     nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
@@ -14,6 +17,11 @@
 
     sakanotifybot.url = "github:santakameow/sakanotifybot";
     sakanotifybot.inputs.nixpkgs.follows = "nixpkgs";
+
+    helium = {
+      url = "github:ominit/helium-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{
@@ -23,6 +31,7 @@
     agenix,
     home-manager,
     sakanotifybot,
+    helium,
     ...
   }: {
     nixosConfigurations = {
@@ -44,6 +53,7 @@
         modules = [
           disko.nixosModules.disko
           agenix.nixosModules.default
+          inputs.ph.nixosModules.default
           ./hosts/akane
           home-manager.nixosModules.home-manager
           {

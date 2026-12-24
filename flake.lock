@@ -40,6 +40,49 @@
         "type": "github"
       }
     },
+    "flake-parts": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "helium",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "helium": {
+      "inputs": {
+        "flake-parts": "flake-parts",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": "treefmt-nix"
+      },
+      "locked": {
+        "lastModified": 1797792282,
+        "narHash": "sha256-DCXB7bFqkb+576CQiSGG3nhtWLSvhexx0Mctzsiu6tI=",
+        "owner": "ominit",
+        "repo": "helium-browser-flake",
+        "rev": "0b402824b97c1aa38342d4f27e274fb5a4b29362",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ominit",
+        "repo": "helium-browser-flake",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -91,13 +134,35 @@
         "type": "github"
       }
     },
+    "ph": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794739030,
+        "narHash": "sha256-osKgaNBSJ7jQF2bXwmfuj2f8/EbRQ099D0zTlzFrAWI=",
+        "owner": "sleroq",
+        "repo": "proxy-helper",
+        "rev": "a5fcd49e1dca35158db3bfc9c76965617405be51",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sleroq",
+        "repo": "proxy-helper",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
         "disko": "disko",
+        "helium": "helium",
         "home-manager": "home-manager",
         "nixos-facter-modules": "nixos-facter-modules",
         "nixpkgs": "nixpkgs",
+        "ph": "ph",
         "sakanotifybot": "sakanotifybot"
       }
     },
@@ -118,6 +183,27 @@
       "original": {
         "owner": "santakameow",
         "repo": "sakanotifybot",
+        "type": "github"
+      }
+    },
+    "treefmt-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "helium",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+        "owner": "numtide",
+        "repo": "treefmt-nix",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "treefmt-nix",
         "type": "github"
       }
     }
