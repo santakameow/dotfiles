@@ -29,7 +29,20 @@
     pkgs.pi-coding-agent
     pkgs.zed-editor
     pkgs.keepassxc
-    inputs.helium.packages."${pkgs.system}".helium
+    pkgs.mpv
+    pkgs.syncplay
+    inputs.helium.packages."${pkgs.stdenv.hostPlatform.system}".helium
+    # Tell Discord's new loader where Nix stages the bundled modules.
+    (pkgs.discord.override {
+      unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          info="$out/opt/Discord/resources/build_info.json"
+          ${pkgs.jq}/bin/jq --arg root "$out/opt/Discord/modules" \
+            '.localModulesRoot = $root | .disableUpdater = true' "$info" > "$info.tmp"
+          mv "$info.tmp" "$info"
+        '';
+      });
+    })
 
     # # It is sometimes useful to fine-tune packages, for example, by applying
     # # overrides. You can do that directly here, just don't forget the
