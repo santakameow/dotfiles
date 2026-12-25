@@ -1,5 +1,59 @@
+{ config, ... }:
 {
   services = {
+    caddy = {
+      enable = true;
+      virtualHosts."http://localhost".extraConfig = ''
+        bind 127.0.0.1 [::1]
+        reverse_proxy 127.0.0.1:${toString config.services.glance.settings.server.port}
+      '';
+    };
+
+    glance = {
+      enable = true;
+      settings = {
+        server = {
+          host = "127.0.0.1";
+          port = 7575;
+        };
+        # Noctalia Monochrome, in Glance's HSL format.
+        theme = {
+          background-color = "0 0 7";
+          primary-color = "0 0 67";
+          positive-color = "0 0 67";
+          negative-color = "0 0 100";
+        };
+        pages = [
+          {
+            name = "Akane";
+            width = "slim";
+            columns = [
+              {
+                size = "full";
+                widgets = [
+                  {
+                    type = "monitor";
+                    title = "Local services";
+                    cache = "30s";
+                    sites = [
+                      {
+                        title = "qBittorrent";
+                        url = "http://127.0.0.1:${toString config.services.qbittorrent.webuiPort}/";
+                      }
+                      {
+                        title = "Syncthing";
+                        url = "http://${config.services.syncthing.guiAddress}/";
+                      }
+                    ];
+                  }
+                ];
+              }
+            ];
+          }
+        ];
+      };
+    };
+
     syncthing = {
       enable = true;
       openDefaultPorts = true;
