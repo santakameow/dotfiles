@@ -1,0 +1,9 @@
+{
+  "packages": [
+    "npm:@fumo-gateway/pi",
+    "npm:@ff-labs/pi-fff",
+    "npm:pi-subagents"
+  ],
+  "defaultProvider": "fumo",
+  "defaultModel": "codex/gpt-6.3-astra"
+}

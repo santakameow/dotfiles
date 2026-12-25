@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "exa": { "url": "https://mcp.exa.ai/mcp" },
+    "mail": { "command": "flectar-mail", "args": ["mcp"] }
+  }
+}
