@@ -2,21 +2,16 @@
 {
   imports = [
     inputs.noctalia.homeModules.default
-    inputs.umbriel.homeModules.default
   ];
 
-  # NixOS provides both packages and starts the session.
+  # NixOS starts Noctalia with the graphical session.
   programs.noctalia = {
     enable = true;
     package = null;
     settings = import ./config/noctalia.nix;
   };
 
-  programs.umbriel = {
-    enable = true;
-    package = null;
-    settings = import ./config/umbriel.nix;
-  };
+  xdg.configFile."niri/config.kdl".source = ./config/niri.kdl;
 
   xdg.dataFile."wallpapers/noctalia.png".source = ./config/noctalia.png;
 

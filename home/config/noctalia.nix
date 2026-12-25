@@ -55,7 +55,7 @@
         "kitty"
         "luciole"
         "qt"
-        "umbriel"
+        "niri"
       ];
     };
   };

@@ -1,10 +1,9 @@
-{ pkgs, config, inputs, ... }:
+{ pkgs, config, inputs, lib, ... }:
 {
   imports = [
     ./disk-config.nix
     ./modules
     inputs.noctalia.nixosModules.default
-    inputs.umbriel.nixosModules.default
     inputs.luciole.nixosModules.default
   ];
   networking.hostName = "akane";
@@ -48,6 +47,7 @@
     nh
     wget
     curl
+    xwayland-satellite
   ];
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -57,20 +57,33 @@
   system.stateVersion = "26.11";
 
   programs = {
-    umbriel.enable = true;
+    niri = {
+      enable = true;
+      useNautilus = false;
+    };
+    uwsm = {
+      enable = true;
+      waylandCompositors.niri = {
+        prettyName = "Niri";
+        binPath = "/run/current-system/sw/bin/niri";
+        extraArgs = [ "--session" ];
+      };
+    };
     noctalia = {
       enable = true;
       systemd = {
         enable = true;
-        target = "umbriel-session.target";
+        target = "graphical-session.target";
       };
     };
     luciole.enable = true;
     kdeconnect.enable = true;
   };
 
-  # Umbriel's portal config already prefers Luciole with GTK as fallback.
-  xdg.portal.extraPortals = [ config.programs.luciole.package ];
+  xdg.portal = {
+    extraPortals = [ config.programs.luciole.package pkgs.xdg-desktop-portal-gtk ];
+    config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "luciole" "gtk" ];
+  };
 
   services = {
     tuned.enable = true;
@@ -100,6 +113,7 @@
       pulse.enable = true;
     };
 
+    displayManager.defaultSession = "niri-uwsm";
     displayManager.sddm = {
       enable = true;
       # wayland.enable = true;
