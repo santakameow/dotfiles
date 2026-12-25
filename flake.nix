@@ -2,6 +2,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
+    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
+
     ph.url = "github:sleroq/proxy-helper";
     ph.inputs.nixpkgs.follows = "nixpkgs";
 

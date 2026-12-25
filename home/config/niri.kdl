@@ -68,7 +68,7 @@ binds {
     Mod+Return repeat=false { spawn "kitty" "-1"; }
     Mod+D { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+E { spawn "luciole"; }
-    Print { spawn "flameshot" "gui"; }
+    Print { screenshot; }
     Mod+C repeat=false { close-window; }
     Mod+M repeat=false { quit; }
     Mod+Shift+Escape allow-inhibiting=false repeat=false { toggle-keyboard-shortcuts-inhibit; }
@@ -155,3 +155,5 @@ binds {
     Mod+Shift+9 { move-window-to-workspace 9; }
     Mod+Shift+0 { move-window-to-workspace 10; }
 }
+
+screenshot-path "~/Pictures/screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"

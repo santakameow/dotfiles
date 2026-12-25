@@ -60,10 +60,10 @@
 
   xdg.configFile = {
     # Leave the directory writable for vim.pack's local lockfile.
-    "nvim" = {
-      source = ./config/nvim;
-      recursive = true;
-    };
+    # "nvim" = {
+    #   source = ./config/nvim;
+    #   recursive = true;
+    # };
   };
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage

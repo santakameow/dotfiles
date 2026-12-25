@@ -10,6 +10,11 @@
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Moscow";
 
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
+
   boot = {
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
@@ -36,6 +41,7 @@
   };
   programs.neovim = {
     enable = true;
+    # package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
     vimAlias = true;
     defaultEditor = true;
   };
@@ -50,6 +56,10 @@
     xwayland-satellite
   ];
   nix.settings = {
+    extra-substituters = [ "https://nix-community.cachix.org" ];
+    extra-trusted-public-keys = [
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
     experimental-features = [ "nix-command" "flakes" ];
     # Keep fewer simultaneous downloads competing on the laptop's slow link.
     max-substitution-jobs = 4;
@@ -86,6 +96,8 @@
   };
 
   services = {
+    udisks2.enable = true;
+    gvfs.enable = true;
     tuned.enable = true;
     upower.enable = true;
     tailscale.enable = true;
