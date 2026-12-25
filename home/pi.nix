@@ -11,7 +11,11 @@ in
   # Pi writes its own settings. Seed missing files without replacing local edits.
   home.activation.seedPi = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     agent="$HOME/.pi/agent"
-    run mkdir -p "$agent/skills"
+    run mkdir -p "$agent/skills" "$agent/extensions"
+    predictions="$agent/extensions/composer-predictions"
+    if [[ ! -e "$predictions" && ! -L "$predictions" ]]; then
+      run ln -s "${./config/pi/extensions/composer-predictions}" "$predictions"
+    fi
     for file in AGENTS.md settings.json mcp.json pi-fff.json; do
       if [[ ! -e "$agent/$file" && ! -L "$agent/$file" ]]; then
         run install -m 600 "${./config/pi}/$file" "$agent/$file"
