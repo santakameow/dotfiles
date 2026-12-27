@@ -25,4 +25,8 @@ in
       run ln -s "${skills}" "$agent/skills/anthropic"
     fi
   '';
+
+  home.packages = [
+    pkgs.wl-clipboard
+  ];
 }
