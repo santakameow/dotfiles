@@ -35,7 +35,7 @@
       icons = "always";
     };
 
-    devenv = {
+    direnv = {
       enable = true;
       enableBashIntegration = true;
     };
