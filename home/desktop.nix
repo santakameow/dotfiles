@@ -16,9 +16,7 @@
   xdg.dataFile."wallpapers/noctalia.png".source = ./config/noctalia.png;
 
   home.packages = [
-    pkgs.kitty
-    pkgs.alacritty
-    pkgs.flameshot
+    pkgs.ghostty
     pkgs.playerctl
     pkgs.zenity
   ];

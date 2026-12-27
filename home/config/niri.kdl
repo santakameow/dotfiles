@@ -65,7 +65,7 @@ workspace "10"
 workspace "scratch"
 
 binds {
-    Mod+Return repeat=false { spawn "kitty" "-1"; }
+    Mod+Return repeat=false { spawn "ghostty"; }
     Mod+D { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+E { spawn "luciole"; }
     Print { screenshot; }
