@@ -7,4 +7,5 @@ in
     "password.age".publicKeys = [ sakanai akane ];
     "ph-one.age".publicKeys = [ sakanai akane ];
     "ph-two.age".publicKeys = [ sakanai akane ];
+    "ph-three.age".publicKeys = [ sakanai akane ];
 }

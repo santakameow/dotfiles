@@ -1,11 +1,13 @@
 { config, lib, ... }:
 let
-  ready = builtins.pathExists ../secrets/ph-one.age && builtins.pathExists ../secrets/ph-two.age;
+  ready = builtins.pathExists ../secrets/ph-one.age && builtins.pathExists ../secrets/ph-two.age
+    && builtins.pathExists ../secrets/ph-three.age;
 in {
-  warnings = lib.optional (!ready) "Akane: ph disabled until both encrypted subscription files exist.";
+  warnings = lib.optional (!ready) "Akane: ph disabled until all three encrypted subscription files exist.";
   age.secrets = lib.mkIf ready {
     ph-one.file = ../secrets/ph-one.age;
     ph-two.file = ../secrets/ph-two.age;
+    ph-three.file = ../secrets/ph-three.age;
   };
   networking.firewall.trustedInterfaces = lib.optional ready "ph-tun";
   services.ph = {
@@ -15,6 +17,7 @@ in {
       sources = [
         { name = "one"; prefix = "one-"; urlFile = "/run/agenix/ph-one"; }
         { name = "two"; prefix = "two-"; urlFile = "/run/agenix/ph-two"; }
+        { name = "three"; prefix = "three-"; urlFile = "/run/agenix/ph-three"; }
       ];
     };
     settings = {
