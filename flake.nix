@@ -56,6 +56,7 @@
         modules = [
           disko.nixosModules.disko
           noctaliaCache
+          home-manager.nixosModules.home-manager
           ./hosts/freya
           nixos-facter-modules.nixosModules.facter {
             config.facter.reportPath = ./hosts/freya/facter.json;

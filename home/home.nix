@@ -29,6 +29,7 @@
     pkgs.pi-coding-agent
     pkgs.zed-editor
     pkgs.keepassxc
+    pkgs.feishin
     pkgs.mpv
     pkgs.syncplay
     inputs.helium.packages."${pkgs.stdenv.hostPlatform.system}".helium
