@@ -1,6 +1,12 @@
 { pkgs, lib, ... }@ args: {
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+    nix.gc = {
+        automatic = true;
+        dates = "Sun 04:00";
+        options = "--delete-older-than 14d";
+    };
+
     boot.loader.grub = {
         # no need to set devices, disko will add all devices that have a EF02 partition to the list already
         # devices = [ ];
@@ -10,6 +16,11 @@
 
     disko.devices.disk.main.device = "/dev/vda";
 
+    zramSwap = {
+        enable = true;
+        algorithm = "zstd";
+        memoryPercent = 50;
+    };
 
     services.openssh.enable = true;
     services.tailscale.enable = true;
