@@ -41,17 +41,6 @@
   };
   programs.neovim = {
     enable = true;
-    # The pinned nixpkgs wrapper still expects nightly's old desktop filename.
-    package = let
-      nightly = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    in pkgs.symlinkJoin {
-      inherit (nightly) pname version passthru meta;
-      paths = [ nightly ];
-      postBuild = ''
-        cd "$out/share/applications"
-        mv org.neovim.nvim.desktop nvim.desktop
-      '';
-    };
     vimAlias = true;
     defaultEditor = true;
   };
