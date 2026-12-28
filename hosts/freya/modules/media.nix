@@ -4,7 +4,7 @@ let
     downloads = "/srv/torrents";
     incomplete = "/srv/torrents-incomplete";
 in {
-    imports = [ ./media/options.nix ./media/library.nix ./media/extras.nix ];
+    imports = [ ./media/options.nix ./media/library.nix ./media/extras.nix ./media/cleanup.nix ];
 
     services.caddy.virtualHosts."freya.sakanai.dev" = {
         logFormat = null;
