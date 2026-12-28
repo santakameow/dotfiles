@@ -13,14 +13,13 @@ in {
         credentials.token_key = "${keys}/kavita";
     };
     services.jellystat = {
-        enable = true;
+        enable = extras;
         database.createLocally = true;
         secretFiles.JWT_SECRET = "${keys}/jellystat";
     };
 
-    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
+    networking.firewall.interfaces.tailscale0.allowedTCPPorts = lib.optionals extras [
         services.jellystat.settings.JS_PORT
-    ] ++ lib.optionals extras [
         services.audiobookshelf.port
         services.kavita.settings.Port
     ];
@@ -29,7 +28,7 @@ in {
         "d /srv/media/manga 2750 root media -"
         "d /srv/media/audiobooks 2750 root audiobookshelf -"
     ];
-    systemd.services = lib.genAttrs ([ "jellystat" ] ++ lib.optional extras "kavita") (name: {
+    systemd.services = lib.mkIf extras (lib.genAttrs [ "jellystat" "kavita" ] (name: {
         requires = [ "media-keys.service" ];
         after = [ "media-keys.service" ];
         # Jellystat 1.1.12's wrapper changes directory out of backend/, breaking ./tasks.
@@ -57,5 +56,5 @@ in {
                 done
             '';
         };
-    };
+    });
 }

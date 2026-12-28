@@ -20,7 +20,7 @@ in {
     services.sonarr.enable = true;
     services.radarr.enable = true;
     services.bazarr.enable = true;
-    services.shoko.enable = true;
+    services.shoko.enable = config.freya.mediaExtras;
 
     networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
         services.prowlarr.settings.server.port
@@ -28,10 +28,12 @@ in {
         services.sonarr.settings.server.port
         services.radarr.settings.server.port
         services.bazarr.settings.general.port
+    ] ++ lib.optionals config.freya.mediaExtras [
         8111 # Shoko
-    ] ++ lib.optional config.freya.mediaExtras services.navidrome.settings.Port;
+        services.navidrome.settings.Port
+    ];
 
-    systemd.services = lib.genAttrs [ "sonarr" "radarr" "bazarr" "shoko" ] (_: {
+    systemd.services = lib.genAttrs ([ "sonarr" "radarr" "bazarr" ] ++ lib.optional config.freya.mediaExtras "shoko") (_: {
         serviceConfig.SupplementaryGroups = [ "media" ];
     });
     systemd.tmpfiles.rules = [

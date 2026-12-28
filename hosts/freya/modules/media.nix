@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 let
     torrentPort = 48692;
     downloads = "/srv/torrents";
@@ -14,7 +14,7 @@ in {
                 reverse_proxy 127.0.0.1:8096
             }
             handle {
-                respond 404
+                reverse_proxy 127.0.0.1:${toString config.services.seerr.port}
             }
         '';
     };
