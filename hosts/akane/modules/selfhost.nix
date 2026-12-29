@@ -1,8 +1,25 @@
 { config, ... }:
 {
+  # Android TV uses the laptop's existing tunnel, not a general-purpose proxy.
+  networking.firewall.interfaces.wlp2s0.allowedTCPPorts = [ 8096 ];
+
   services = {
     caddy = {
       enable = true;
+      virtualHosts."http://:8096".extraConfig = ''
+        @tv {
+          remote_ip 192.168.1.0/24
+          path /movies /movies/*
+        }
+        handle @tv {
+          reverse_proxy https://freya.sakanai.dev {
+            header_up Host freya.sakanai.dev
+          }
+        }
+        handle {
+          respond 404
+        }
+      '';
       virtualHosts."http://localhost".extraConfig = ''
         bind 127.0.0.1 [::1]
         reverse_proxy 127.0.0.1:${toString config.services.glance.settings.server.port}
