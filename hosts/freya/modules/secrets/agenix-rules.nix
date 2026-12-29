@@ -4,6 +4,7 @@ let
     freya = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICeNNqEeDOobHzahYP64AGf6+QtV7W4ZibSOTpfcp6jZ root@nixos";
 in
 {
+    "torrserver.age".publicKeys = [ sakanai freya ];
     "notifybot.age".publicKeys = [ sakanai freya ];
     "qbittorrent.age".publicKeys = [ sakanai freya ];
     "new-qbittorrent.age".publicKeys = [ sakanai freya ];
