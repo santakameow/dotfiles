@@ -13,8 +13,18 @@ in {
             handle /movies/* {
                 reverse_proxy 127.0.0.1:8096
             }
+            redir /seerr /seerr/ 308
+            redir /seerr/api-docs /seerr/api-docs/ 308
+            handle /seerr/* {
+                # Next.js uses basePath; Express still serves these routes at root.
+                @express path /seerr/api/* /seerr/api-docs/* /seerr/imageproxy/* /seerr/avatarproxy/*
+                uri @express strip_prefix /seerr
+                reverse_proxy 127.0.0.1:${toString config.services.seerr.port} {
+                    header_down Set-Cookie "Path=/(;|$)" "Path=/seerr/$1"
+                }
+            }
             handle {
-                reverse_proxy 127.0.0.1:${toString config.services.seerr.port}
+                respond 404
             }
         '';
     };
@@ -22,7 +32,7 @@ in {
     services.jellyfin.enable = true;
     # Jellyfin stores Base URL /movies and libraries under /srv/media in its state.
 
-    age.secrets.qbittorrent.file = ./secrets/qbittorrent.age;
+    age.secrets.qbittorrent.file = ./secrets/new-qbittorrent.age;
 
     services.qbittorrent = {
         enable = true;

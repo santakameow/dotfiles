@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
     inherit (config) services;
     # Let Bazarr create subtitles alongside new imports without granting
@@ -16,7 +16,17 @@ in {
             MusicFolder = "/srv/media/music";
         };
     };
-    services.seerr.enable = true;
+    services.seerr = {
+        enable = true;
+        package = pkgs.seerr.overrideAttrs (old: {
+            postPatch = (old.postPatch or "") + ''
+                python3 ${./seerr.py}
+            '';
+            postInstall = old.postInstall + ''
+                cp next.config.mjs "$out/share/"
+            '';
+        });
+    };
     services.sonarr.enable = true;
     services.radarr.enable = true;
     services.bazarr.enable = true;
@@ -24,7 +34,6 @@ in {
 
     networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
         services.prowlarr.settings.server.port
-        services.seerr.port
         services.sonarr.settings.server.port
         services.radarr.settings.server.port
         services.bazarr.settings.general.port

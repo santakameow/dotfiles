@@ -6,4 +6,5 @@ in
 {
     "notifybot.age".publicKeys = [ sakanai freya ];
     "qbittorrent.age".publicKeys = [ sakanai freya ];
+    "new-qbittorrent.age".publicKeys = [ sakanai freya ];
 }
