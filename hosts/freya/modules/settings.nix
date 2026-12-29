@@ -44,7 +44,7 @@
     systemd.network.networks."10-ens3" = {
         matchConfig.Name = "ens3";
         address = [
-            "152.234.245.97/32"
+            "2.27.31.219/32"
             "2a12:bec4:1b50:aae::2/64"
         ];
         routes = [
