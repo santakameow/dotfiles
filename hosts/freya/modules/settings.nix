@@ -23,7 +23,10 @@
     };
 
     services.openssh.enable = true;
-    services.tailscale.enable = true;
+    services.tailscale = {
+        enable = true;
+        openFirewall = true;
+    };
 
     environment.systemPackages = map lib.lowPrio [
         pkgs.curl
