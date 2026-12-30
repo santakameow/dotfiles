@@ -50,6 +50,9 @@
     };
   in {
     nixosConfigurations = {
+      pillow = nixpkgs.lib.nixosSystem {
+        modules = [ ./hosts/pillow ];
+      };
       freya = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };

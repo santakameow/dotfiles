@@ -12,7 +12,7 @@ let
     });
 in
 {
-    age.secrets.notifybot.file = ./secrets/notifybot.age;
+    age.secrets.notifybot.file = ../secrets/notifybot.age;
 
     networking.firewall.allowedTCPPorts = [ 80 443 ];
 
