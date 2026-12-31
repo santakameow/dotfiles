@@ -6,4 +6,5 @@ in
 {
     "torrserver.age".publicKeys = [ sakanai freya ];
     "notifybot.age".publicKeys = [ sakanai freya ];
+    "qbittorrent-config.age".publicKeys = [sakanai freya ];
 }
