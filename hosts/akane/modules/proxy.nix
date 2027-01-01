@@ -41,7 +41,25 @@ in {
       route = {
         auto_detect_interface = true;
         default_domain_resolver = "bootstrap";
-        rules = [ { port = 53; action = "hijack-dns"; } ];
+        rules = [
+          {
+            port = 53;
+            action = "hijack-dns";
+          }
+          {
+            # sing-box skips TLS sniffing on 465. Match TUN destinations too,
+            # and resolve the host directly because Wi-Fi may lack IPv6.
+            domain = [ "mail.cum.army" ];
+            ip_cidr = [
+              "64.188.69.19/32"
+              "2a12:bec4:1bb0:b23::2/128"
+            ];
+            port = 465;
+            override_address = "mail.cum.army";
+            action = "route";
+            outbound = "direct";
+          }
+        ];
         final = "proxy";
       };
     };
